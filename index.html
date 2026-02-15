@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rassoul Pressing</title>
+
+<style>
+/* GLOBAL */
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f4f9ff;
+    color:#0d3b66;
+    scroll-behavior: smooth;
+}
+
+/* HEADER */
+header{
+    background:#0d3b66;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+header h1{
+    margin:0;
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* NAVIGATION */
+nav{
+    background:#145da0;
+    text-align:center;
+    padding:10px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ffd60a;
+}
+
+/* SECTION CARDS */
+section{
+    padding:50px 20px;
+    text-align:center;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+/* CARD STYLE */
+.card{
+    background:white;
+    width:250px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card .description{
+    padding:15px;
+    text-align:center;
+}
+
+.card .price{
+    font-weight:bold;
+    font-size:18px;
+    color:#145da0;
+    margin-bottom:10px;
+}
+
+/* BUTTON */
+button{
+    margin-top:40px;
+    padding:15px 30px;
+    background:#145da0;
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0d3b66;
+}
+
+/* CALENDAR */
+#reservation{
+    display:none;
+    margin-top:30px;
+}
+
+input[type="date"]{
+    padding:10px;
+    font-size:16px;
+    border-radius:5px;
+    border:1px solid #0d3b66;
+}
+
+/* CONTACT */
+#contact{
+    background:#dbe9ff;
+    padding:50px 20px;
+    text-align:center;
+}
+
+#contact h2{
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+#contact p{
+    font-size:18px;
+    margin:5px 0;
+}
+
+#contact a{
+    color:#145da0;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+#contact a:hover{
+    text-decoration:underline;
+}
+
+/* FOOTER */
+footer{
+    margin-top:50px;
+    padding:20px;
+    background:#0d3b66;
+    color:white;
+    text-align:center;
+}
+
+/* RESPONSIVE DESIGN */
+@media only screen and (max-width: 1024px){
+    .container{
+        gap:20px;
+    }
+    .card{
+        width:45%;
+    }
+}
+
+@media only screen and (max-width: 768px){
+    header h1{
+        font-size:32px;
+    }
+    header p{
+        font-size:16px;
+    }
+    .card{
+        width:100%;
+    }
+    button{
+        width:80%;
+    }
+}
+
+@media only screen and (max-width: 480px){
+    header h1{
+        font-size:28px;
+    }
+    header p{
+        font-size:14px;
+    }
+    #contact h2{
+        font-size:24px;
+    }
+    #contact p{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Rassoul Pressing</h1>
+    <p>Des habits propres, frais et parfaitement repassés - Lac Rose</p>
+</header>
+
+<nav>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- SECTION SERVICES -->
+<section id="services">
+    <h2>Nos Services & Tarifs</h2>
+
+    <div class="container">
+        <div class="card">
+            <img src="simple.jpeg" alt="">
+            <img src="modern.jpeg" alt="Habit simple">
+            <div class="description">
+                <p>Habit Simple</p>
+                <p class="price">350 FCFA / kg</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="git.jpeg" alt="">
+            <img src="bazin.jpeg" alt="Bazin Gitzner">
+            <div class="description">
+                <p>Bazin Gitzner</p>
+                <p class="price">1500 FCFA / kg</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="mdrap.jpeg" alt="">
+            <img src="drap.jpeg" alt="Drap">
+            <div class="description">
+                <p>Drap</p>
+                <p class="price">700 FCFA / kg</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="sechage.jpeg" alt="sechage">
+            <img src="fer.jpeg" alt="Machine à repasser">
+            <div class="description">
+                <p>Repassage & sechage Professionnel</p>
+                <p class="price">Non Inclus</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="avant.jpeg" alt="Pressing moderne">
+            <div class="description">
+                <p>Pressing Moderne</p>
+                <p class="price">Prix selon service</p>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="showCalendar()">Prendre Rendez-vous</button>
+
+    <div id="reservation">
+        <h3>Choisissez une date</h3>
+        <input type="date">
+    </div>
+
+</section>
+
+<!-- SECTION CONTACT -->
+<section id="contact">
+    <h2>Contactez-nous</h2>
+    <p><strong>Téléphone :</strong> +221 765352565/711345139</p>
+    <p><strong>Email :</strong> rassoulpressing@example.com</p>
+    <p><strong>WhatsApp :</strong> 
+        <a href="https://wa.me/221765352565" target="_blank">765352565</a> | 
+        <a href="https://wa.me/221711345139" target="_blank">711345139</a>
+    </p>
+    <p><strong>Adresse :</strong> Lac Rose, Sénégal</p>
+</section>
+
+<footer>
+    © 2026 Rassoul Pressing - Lac Rose
+</footer>
+
+<script>
+function showCalendar(){
+    document.getElementById("reservation").style.display = "block";
+}
+</script>
+
+</body>
+</html>
